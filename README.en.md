@@ -30,6 +30,7 @@
   <a href="#open-source-projects-adopting-bopomola">Adopters</a> ·
   <a href="#for-vchewing-users">vChewing</a> ·
   <a href="#documentation-licensing--contributing">Docs &amp; Licensing</a> ·
+  <a href="#star-history">Star History</a> ·
   <a href="#sponsor">Sponsor</a>
 </p>
 
@@ -111,7 +112,7 @@ On v1.0.0 measured on a MacBook Air M1, replaying `dev302` gives **3.83 ms** per
 | **Semantic Reranking** | Background ~30.57M-parameter character LM (`SJ-SR-10-31M`) reranking the top 8 candidates with selectable strength: Conservative, Standard, Aggressive, or Off |
 | **Prediction & Fuzzy Input** | Live next-word and multi-syllable prediction (`Tab` to enter, `↓` to expand); optional omit-finals prediction (initials-only or toneless); optional fuzzy pairs (`ㄣ`/`ㄥ`, `ㄓ`/`ㄗ`, `ㄔ`/`ㄘ`, `ㄕ`/`ㄙ`), adjacent-key tolerance on Standard layout, and single-symbol typo recovery |
 | **Mixed English** | Inline English without switching input modes (`Shift`-started words with completions and automatic detection when keys cannot form Bopomofo), canonical casing for 200+ brands and acronyms, 82 EN–ZH hybrid terms (`K書`, `CP值`), optional single-`Shift` toggle (left, right, or both on macOS), and optional auto-spacing |
-| **Lexicon & Domain Packs** | 5 built-in packs—Anime & Games, Tech & AI, Beauty & Skincare, Memes & Streaming, and Movie Quotes (off by default)—plus an 8,516-entry proper-noun layer |
+| **Lexicon & Domain Packs** | 6 built-in packs—Anime & Games, Tech & AI, Beauty & Skincare, Memes & Streaming, Movie Quotes and Medical & Drug Names (the last two off by default)—plus an 8,516-entry proper-noun layer |
 | **Candidate Window & Memory** | Horizontal or vertical candidate window, light/dark appearance (plus Liquid Glass depth on macOS), per-context correction memory, 2–4 character word learning, and `⌘⌫` (macOS) to forget an entry |
 
 ---
@@ -147,7 +148,7 @@ Supports **Windows 10 22H2** and **Windows 11** (64-bit, **x64** and **ARM64**).
 > **Unsigned installer notice:** The Windows installers are currently **unsigned**. Windows SmartScreen will block execution—click **"More info" → "Run anyway"**—and the UAC prompt will show **"Unknown publisher"**. Check the `.sha256` file on the release page before installing (`Get-FileHash .\<installer-file> -Algorithm SHA256` in PowerShell).
 
 - **x64**: Download `bopomola-<version>-x64-setup.exe` from [GitHub Releases](https://github.com/Nanako0129/BopoMola/releases/latest) and run it. For bulk deployment, use `bopomola-<version>-x64.msi` with `msiexec /i bopomola-<version>-x64.msi /qn`.
-- **ARM64**: There is no `setup.exe` for ARM64; download `bopomola-<version>-arm64.msi` from Releases and run it as administrator (or `msiexec /i bopomola-<version>-arm64.msi /qn`).
+- **ARM64**: Download `bopomola-<version>-arm64-setup.exe` from the same page and run it. For bulk deployment, use `bopomola-<version>-arm64.msi` with `msiexec /i bopomola-<version>-arm64.msi /qn`. On an ARM64 PC use the `arm64` files: the x64 installer shows a notice on ARM64 and exits.
 - **Using & updating**: Press `Win + Space` to select **善解輸入法 (BopoMola)**. Left-click the taskbar **解 / 英** icon to toggle Chinese/English, right-click for quick switches and settings, or open **善解輸入法設定** from the Start menu. Updating on Windows is manual by running a newer installer; settings and selection memory are preserved. Full Windows guide: [bopomola.dev/install#windows](https://bopomola.dev/install#windows).
 
 ---
@@ -186,6 +187,20 @@ vChewing can load [`vchewing-dict-2`](https://github.com/Nanako0129/BopoMola/rel
 | Release History & Known Issues | [bopomola.dev/updates](https://bopomola.dev/updates) and [`docs/releases/`](docs/releases/) |
 | Specifications & Contributing | [`docs/spec/`](docs/spec/) and [`CONTRIBUTING.md`](CONTRIBUTING.md) (development setup and reporting misselected characters) |
 | Licenses | Code: Apache-2.0 ([`LICENSE`](LICENSE)); bundled Sparkle updater (macOS): MIT ([`LICENSES/Sparkle-MIT.txt`](LICENSES/Sparkle-MIT.txt), including third-party notices); lexicon and model data sources: [`LICENSES/data.md`](LICENSES/data.md) and [bopomola.dev/licenses](https://bopomola.dev/licenses) |
+
+---
+
+## Star History
+
+<a href="https://www.star-history.com/?repos=nanako0129%2Fbopomola&type=date&legend=top-left">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=nanako0129%2Fbopomola&type=date&theme=dark&legend=top-left">
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=nanako0129%2Fbopomola&type=date&legend=top-left">
+    <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=nanako0129%2Fbopomola&type=date&legend=top-left">
+  </picture>
+</a>
+
+Star history growth over time for Nanako0129/BopoMola.
 
 ---
 

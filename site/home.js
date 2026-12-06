@@ -665,7 +665,7 @@
         handleFreeBarPick
       );
       if (freeHonestNotice) {
-        freeHonestNotice.textContent = "游標候選「" + word + "」（54 句對照表實測資料；啟用上方 WASM 引擎或安裝 macOS 版可即時套用選字）。";
+        freeHonestNotice.textContent = "游標候選「" + word + "」（54 句對照表實測資料；啟用上方 WASM 引擎或安裝桌面版（macOS／Windows）可即時套用選字）。";
       }
     } else if (freeHonestNotice) {
       freeHonestNotice.textContent = "即時預測「" + word + "」（真實核心實測接續詞；按 ↓ 或點「游標候選」看游標處單排候選窗）。";
@@ -2225,7 +2225,7 @@
   var stepTitles = {
     "1": "步驟 1・每一鍵 3.8 ms 整句解碼",
     "2": "步驟 2・停頓時會意語意校正",
-    "3": "步驟 3・改選記憶只存在這台 Mac"
+    "3": "步驟 3・改選記憶只留在本機電腦"
   };
 
   function activateStoryStep(stepNum) {
@@ -2275,6 +2275,29 @@
     );
     storySteps.forEach(function (s) { observer.observe(s); });
   }
+
+  /* =========================================================
+   * 10b. Click-to-Play YouTube Facade (youtube-nocookie.com)
+   * ========================================================= */
+  document.querySelectorAll(".yt-card[data-yt-id]").forEach(function (card) {
+    var ytId = (card.getAttribute("data-yt-id") || "").trim();
+    if (!/^[A-Za-z0-9_-]{11}$/.test(ytId)) return;
+    var stage = card.querySelector(".yt-stage");
+    var trigger = card.querySelector(".yt-trigger");
+    if (!stage || !trigger) return;
+    trigger.addEventListener("click", function () {
+      var iframe = document.createElement("iframe");
+      iframe.className = "yt-iframe";
+      iframe.src = "https://www.youtube-nocookie.com/embed/" + ytId + "?autoplay=1&rel=0";
+      iframe.title = card.getAttribute("data-yt-title") || "YouTube 影片播放器";
+      iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
+      iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+      iframe.setAttribute("allowfullscreen", "");
+      stage.textContent = "";
+      stage.appendChild(iframe);
+      iframe.focus();
+    });
+  });
 
   /* =========================================================
    * 11. Initial Boot
